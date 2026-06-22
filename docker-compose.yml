@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: darkatlas_db
+    restart: always
+    environment:
+      POSTGRES_USER: darkatlas_user
+      POSTGRES_PASSWORD: darkatlas_password
+      POSTGRES_DB: darkatlas_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U darkatlas_user -d darkatlas_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build: .
+    container_name: darkatlas_api
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/workspace
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://darkatlas_user:darkatlas_password@db:5432/darkatlas_db
+      - DATABASE_URL_SYNC=postgresql://darkatlas_user:darkatlas_password@db:5432/darkatlas_db
+      - API_KEY=secret-key-12345
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
