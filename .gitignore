@@ -48,5 +48,3 @@ pgdata/
 .pytest_cache/
 .coverage
 htmlcov/
-
-plans/
