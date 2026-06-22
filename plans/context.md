@@ -17,7 +17,9 @@ DarkAtlas is an Asset Management System (Track A - Backend Engineering) designed
 
 ## Active Features
 - [asset-management]: Fully completed and verified
+- [docker-ci]: GitHub Actions workflow configured and verified
 
 ## Known Issues / Tech Debt
 - None
+
 
